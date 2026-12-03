@@ -1,6 +1,6 @@
 ---
 name: as-built
-description: The document that describes a system is part of that system — changed in the same change that changes the system, corrected on the spot when it is merely found to be wrong, recording a rule nothing enforces as unenforced with the decision attached, shipping the measurement that would settle any comparative claim it makes, and checking a claim about a mechanism against the mechanism rather than leaving a sentence that reads as coverage.
+description: The document that describes a system is part of that system — changed in the same change that changes the system, corrected on the spot when it is merely found to be wrong, recording a rule nothing enforces as unenforced with the decision attached, shipping the measurement that would settle any comparative claim it makes, checking a claim about a mechanism against the mechanism rather than leaving a sentence that reads as coverage, and writing a value derived from an unsettled input as the derivation and its branches rather than as the result.
 ---
 
 # As-built
@@ -63,6 +63,22 @@ the system, which is the cost the document existed to remove.
   under the line above. **A document that describes its own enforcement is as-built documentation
   about the thing its reader is standing in**, which is why the rule belongs here and not in a
   document about tests.
+- **A value derived from an input that is not settled is written as the derivation, never as the
+  result.** The rule that computes it may be exact and the computation correct, and the result is
+  still one branch of an open question, stated in the voice the document keeps for what is closed.
+  This is not the drift [`clean-code.md`](clean-code.md) is about — there is no source for the copy
+  to diverge from, which is why that document's test of who keeps a second copy true returns
+  *clean* here while the value spreads anyway — and it is not the line above, whose remedy is to
+  derive the claim from the mechanism, because here the derivation is what produced the claim. What
+  spreads it is that a result is cheaper to repeat than a derivation is to re-run, so each document
+  downstream takes the value and leaves the conditions behind, and one branch of an open question
+  arrives everywhere carrying the authority of the rule it came from and none of its inputs. So the
+  document carries the placeholder the result would occupy, one row for each reading of the open
+  input with what each costs — a set of candidates carried and narrowed as information arrives
+  rather than one chosen before the information exists (Allen Ward, Jeffrey Liker, John Cristiano
+  and Durward Sobek, "The Second Toyota Paradox: How Delaying Decisions Can Make Better Cars
+  Faster", 1995) — and the name of the decision that closes it. [`planning.md`](planning.md)'s
+  `Pre-phase SHA` is this rule obeyed in one table cell.
 
 ## A decision record
 
@@ -116,3 +132,24 @@ Two consequences worth stating, because they are the ones people argue with:
 - **Small and true beats complete and late.** A one-line correction landed today is worth more than
   the rewrite that would have been thorough. The rewrite is a separate piece of work, and it is
   allowed to be planned; the correction is not allowed to wait for it.
+
+## A value whose input is open
+
+**The breach is observable exactly where the input has a declared home, which is why declaring it
+is part of the rule rather than a precondition for applying it.** A result nobody can trace to an
+input is unfalsifiable by construction: nothing distinguishes one that was derived from one that
+was typed, and no sweep over prose can tell a document asserting a name from a document quoting
+one, which is [`tenancy.md`](tenancy.md)'s reason rather than a gap in anybody's patterns. A rule
+demanding only that the derivation be written would therefore be a preference, however well
+argued — its violation indistinguishable from compliance.
+
+**Declared, the value is a surface that can be derived**, and whatever holds the other projections
+([`retrieval.md`](retrieval.md)) holds this one: a result typed beside a declared input disagrees
+with it, and a disagreement is a thing a check can see. While the input is open, what the
+projection emits is the placeholder and the name of the open decision, never a candidate — the
+declared gap reaching a value instead of a corpus, and the one case where emitting nothing would
+itself be the defect, since silence is what let the result read as settled.
+
+**Where the input has no declared home, that is the finding**, which is the answer the list above
+gives for a system nothing describes and holds here for the same reason. A branch table written
+over an undeclared input repairs this document and leaves the next one to re-derive from nothing.
