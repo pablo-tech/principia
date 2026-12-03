@@ -794,6 +794,30 @@ visible than the error it replaced.
 **Taken here** — [`doctrine/warp.md`](doctrine/warp.md), for a guard that refuses rather than a
 rule that asks. Departures stay in [the register](INDUCTION.md#the-register).
 
+### Set-based concurrent engineering — Ward, Liker, Cristiano and Sobek, 1995
+
+**The work** — Allen Ward, Jeffrey Liker, John Cristiano and Durward Sobek II, "The Second Toyota
+Paradox: How Delaying Decisions Can Make Better Cars Faster", *Sloan Management Review* 36(3),
+1995.
+
+**What it claims** — that a development organization should carry a *set* of candidate designs and
+narrow it as information arrives, rather than choose one early and iterate on the choice; and that
+this is faster rather than slower, because the early choice is the one most likely to have been made
+on information that did not exist yet and to be paid for downstream. The unit of analysis is
+automotive product development, and the evidence is Toyota's practice set against its American
+contemporaries'.
+
+**What the field says against it** — the evidence is a case study of one firm in one industry, and
+the carrying cost is the trade-off the paper is weighing rather than a detail of it: a live set is
+real engineering effort, duplicated. Viswanathan Krishnan, Steven Eppinger and Daniel Whitney, "A
+Model-Based Framework to Overlap Product Development Activities", *Management Science* 43(4), 1997,
+formalize the upstream-downstream overlap and show the gain depends on how sensitive downstream work
+is to upstream change and on how fast the upstream information evolves — where downstream is
+insensitive, deferring buys nothing, and the prescription is not general.
+
+**Taken here** — [`doctrine/as-built.md`](doctrine/as-built.md), for a value derived from an input
+that is not settled. Departures stay in [the register](INDUCTION.md#the-register).
+
 ## Human factors and automation
 
 ### Automation surprise, and its usual cause mode confusion — Sarter and Woods, 1995

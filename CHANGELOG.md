@@ -139,6 +139,39 @@ wrong commit.
   from the scan it configures — because a hand-maintained exception list becomes the thing it was
   checking for.
 
+- **`as-built.md`: a value derived from an input that is not settled is written as the derivation,
+  never as the result.** The rule that computes it can be exact and the computation correct, and the
+  result is still one branch of an open question stated in the voice a document keeps for what is
+  closed — and because a result is cheaper to repeat than a derivation is to re-run, each document
+  downstream takes the value and leaves the conditions behind, so one branch arrives everywhere
+  carrying the authority of the rule it came from and none of its inputs. Neither rule a reader
+  would reach for fires: `clean-code.md`'s DRY test asks who keeps a second copy true and answers
+  *nobody has to* where the copy is a faithful application of a stable rule, and the mechanism-claim
+  line in this same document prescribes deriving the claim from the mechanism, which here is what
+  produced it. So the document carries the placeholder the result would occupy, one row for each
+  reading of the open input with what each costs, and the name of the decision that closes it.
+  `planning.md`'s `Pre-phase SHA` has been this rule obeyed in one table cell since before the rule
+  existed, and is the particular it was induced from.
+
+  Named on **set-based concurrent engineering** — Ward, Liker, Cristiano and Sobek, 1995, where a
+  set of candidates is carried and narrowed as information arrives rather than one chosen before the
+  information exists — with Krishnan, Eppinger and Whitney's 1997 overlap model as the objection:
+  the gain depends on how sensitive downstream work is to upstream change, so where downstream is
+  insensitive the prescription buys nothing and is not general. Two departures are in
+  [the register](INDUCTION.md#the-register), the sharper being that their set is several physical
+  designs carried at real and duplicated expense and the paper is an argument that the expense is
+  worth it, where a set of rows in a table costs nothing to carry — so the prescription is taken
+  without the economics that justified it, for a different reason: a result written early is
+  indistinguishable from a settled one.
+
+  **A new `## A value whose input is open` says how the breach is observed, which this rule needs
+  more than most.** A result nobody can trace to an input is unfalsifiable by construction, and no
+  sweep over prose can tell a document asserting a name from a document quoting one, so the rule
+  requires the input to have a declared home rather than leaving that a precondition for checking
+  it. **Nothing here enforces any of it**, which is the ordinary case for this directory: a
+  mechanism reading the documents a tenant derives its values in is a subject other than this
+  protocol, so it stays where those documents are.
+
 ### Changed
 
 - **`doctrine/planning.md`'s worktree command fetches the base before cutting from it.** The rule
