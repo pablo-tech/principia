@@ -6,11 +6,53 @@ fails=0
 # only failures says the same thing about a suite that ran 40 checks and one that ran none.
 passes=0
 # name condition: the condition is eval'd, so each check reads as what it asserts.
+#
+# EVALUATED WITH pipefail OFF, AND THE SUITE'S OWN SETTING PUT BACK. A condition is an ASSERTION, so
+# its verdict is the CONSUMER's: `producer | grep -q X` is asking whether X is there. `grep -q` exits
+# as soon as it matches, the producer then takes SIGPIPE, and under `set -o pipefail` the pipeline
+# reports 141 -- which fails a check whose assertion MATCHED, and passes a negated one that should
+# have failed. The second direction is the dangerous one: a `! producer | grep -q X` that finds X is
+# the check doing its job, and 141 inverted is a pass.
+#
+# Exposure scales with how much the producer still has to write when the consumer leaves: under the
+# 64 KiB pipe buffer nothing blocks, over it the producer dies. Measured 2026-12-13 in a tenant with
+# 374 such conditions across 64 suites, where the largest producer any of them feeds is 20,561 bytes
+# -- 0.31x the buffer -- and none is unbounded. So the class is LATENT there rather than firing, and
+# this is insurance on a defect that has not yet been observed to bite. It is still worth taking
+# here: the condition a suite author writes carries no hint of the threshold, so whether a suite is
+# correct depends on how much its producer happens to emit.
+#
+# WHY HERE AND NOT AT THE CALL SITES. `grep -q X <(producer)` and `[ "$(producer | grep -c X)" -gt 0 ]`
+# both work (0/60 each). So does `producer | grep -c X >/dev/null` under GNU grep 3.12 (0/60), which
+# is the repair 129 conditions across 18 suites in that tenant already carry -- though NOT under
+# ugrep 7.8.4, which treats a /dev/null stdout as `-q` and still exits early (60/60), so the call-site
+# repair is correct only for the grep it was measured against. Capturing the producer into a variable
+# first does not work at all: the early exit moves onto the `printf` that replays it (60/60). Every
+# form that does work rewrites the assertion into something that reads less like what it asserts, at
+# every site, for ever -- while this is one place every suite already passes through.
+#
 check() { # name condition
-  if eval "$2"; then printf "  ok    %s\n" "$1"; passes=$((passes+1))
+  # The condition is eval'd IN THIS FUNCTION'S SCOPE, with $? still the preceding command's. Both of
+  # those are load-bearing and were undocumented until a fix broke 72 checks across 17 suites:
+  #   - 49 conditions are `[ $? -ne 0 ]` or `[ "$?" = 2 ]` over a command run on the line above, so
+  #     any statement evaluated ahead of the condition answers for that command instead.
+  #   - 42 read a suite variable named `rc`, and 2 one named `prev`, so a local of either name here
+  #     resolves to the harness's value rather than the suite's.
+  # Hence `_check_`-prefixed locals and _check_rc: every name this function introduces has to be one
+  # no suite would write, and $? has to be captured first and then put back.
+  local _check_prev=$? _check_pf=0 _check_st=0
+  if [ -o pipefail ]; then _check_pf=1; fi
+  set +o pipefail
+  _check_rc "$_check_prev"; eval "$2" || _check_st=$?
+  if [ "$_check_pf" = 1 ]; then set -o pipefail; fi
+  if [ "$_check_st" = 0 ]; then printf "  ok    %s\n" "$1"; passes=$((passes+1))
   else printf "  FAIL  %s\n" "$1"; fails=$((fails+1))
   fi
 }
+# Puts $? back to what it was when check() was entered, without the fork `( exit n )` would cost on
+# every check in every suite. It is a name this file owns, so bin/test.test.sh's OWNED list carries
+# it and no suite may define one of its own.
+_check_rc() { return "$1"; }
 # verdict_line name passes fails: the one line a suite ends with. It is a function rather than two
 # printfs inside `finish` because bin/test.sh rebuilds this line from the `ok` and `FAIL` lines a
 # suite printed and refuses the suite unless its last line is that line byte for byte — so the shape

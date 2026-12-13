@@ -58,7 +58,7 @@ check "a suite that executed nothing says so, rather than passing with a count o
 # their own, so a harness formatter named `verdict` would have had `finish` print `deny` or `ask` as
 # a suite's verdict. That collision was available inside the fix for the verdict defect, which is
 # why the rule is a check rather than a sentence advising care.
-OWNED='check finish verdict_line scratch_repo'
+OWNED='check _check_rc finish verdict_line scratch_repo'
 shadowed_names() { # file -> each harness name this file defines
   local name
   for name in $OWNED; do
@@ -268,6 +268,50 @@ suite "$r" alpha 'check "one" true' 'check "two" true' \
 ran "$r"
 check "a suite written while the run is in progress is not picked up by it" \
   '[ "$rc" -eq 0 ] && grep -q "(1 suite, 2 checks)" <<<"$out"'
+
+# ---- what check() must not disturb about the condition it eval's -------------------------------
+#
+# A condition is eval'd in check()'s own scope, with $? still the preceding command's, and both are
+# load-bearing: a tenant's 136 suites hold 49 conditions reading $? directly and 42 reading a suite
+# variable named `rc`. Turning pipefail off around the eval broke 72 of them across 17 suites before
+# the locals were prefixed and $? was put back, so these three are the regression guards for that
+# repair rather than a restatement of it.
+
+r="$(fixture rc_survives)"
+suite "$r" alpha \
+  '( exit 3 )' \
+  'check "the preceding command'"'"'s status reaches the condition" "[ \$? = 3 ]"' \
+  'finish'
+ran "$r"
+check "a condition reading \$? gets the command before the check, not one of check()'s own" \
+  '[ "$rc" -eq 0 ] && grep -q "(1 suite, 1 check)" <<<"$out"'
+
+r="$(fixture no_shadow)"
+suite "$r" alpha \
+  'rc=7 prev=8 pf=9' \
+  'check "the suite'"'"'s own rc, prev and pf are its own" "[ \$rc = 7 ] && [ \$prev = 8 ] && [ \$pf = 9 ]"' \
+  'finish'
+ran "$r"
+check "no local of check()'s shadows a variable the condition reads" \
+  '[ "$rc" -eq 0 ] && grep -q "(1 suite, 1 check)" <<<"$out"'
+
+# The defect itself, in both directions at once. 400,000 lines is 2.7 MB against a 64 KiB pipe
+# buffer, so the producer is still writing when `grep -q` matches and leaves; under pipefail the
+# pipeline then reports 141. The negated case is the dangerous half -- a `! producer | grep -q X`
+# that FINDS X is the check doing its job, and 141 inverted is a pass.
+r="$(fixture sigpipe)"
+suite "$r" alpha \
+  'check "a matching assertion over a producer larger than the pipe buffer passes" '"'"'seq 1 400000 | grep -q "^1$"'"'"'' \
+  'check "and its negation fails" '"'"'! seq 1 400000 | grep -q "^1$"'"'"'' \
+  'finish'
+ran "$r"
+# Asserted as the two verdicts rather than as the count they sum to: the shipped harness also
+# reports `1 failed (2 checks)` here -- it fails the positive and passes the negation -- so a check
+# over the count passes in both worlds and discriminates nothing.
+check "a matching assertion survives the producer being SIGPIPEd by its consumer" \
+  'grep -q "^  ok    a matching assertion over a producer" <<<"$out"'
+check "and its negation still fails, the pattern being present" \
+  'grep -q "^  FAIL  and its negation fails" <<<"$out"'
 
 r="$(fixture empty)"
 ran "$r"
