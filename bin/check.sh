@@ -14,13 +14,24 @@ passes=0
 # have failed. The second direction is the dangerous one: a `! producer | grep -q X` that finds X is
 # the check doing its job, and 141 inverted is a pass.
 #
-# Exposure scales with how much the producer still has to write when the consumer leaves: under the
-# 64 KiB pipe buffer nothing blocks, over it the producer dies. Measured 2026-12-13 in a tenant with
-# 374 such conditions across 64 suites, where the largest producer any of them feeds is 20,561 bytes
-# -- 0.31x the buffer -- and none is unbounded. So the class is LATENT there rather than firing, and
-# this is insurance on a defect that has not yet been observed to bite. It is still worth taking
-# here: the condition a suite author writes carries no hint of the threshold, so whether a suite is
-# correct depends on how much its producer happens to emit.
+# Exposure scales with how much the producer still has to write when the consumer leaves -- but
+# NOT against a fixed 64 KiB, and a producer smaller than that is not safe. A pipe is 16 pages by
+# default, and `fs.pipe-user-pages-soft` (16384 pages) caps every NEW pipe to a single page once one
+# unprivileged user's pipes together pass it. A run of 136 suites passes it, so the pipe a late
+# pipeline gets is a fraction of the one an early pipeline got, and nothing in the condition says so.
+#
+# Measured 2026-12-13 on a 20,561-byte producer -- 0.31x a default pipe, which is why it was first
+# read as unable to block at all:
+#
+#   pipe 65536 B   0/30 fail        pipe 8192 B   30/30 fail  (sed killed by SIGPIPE)
+#   pipe 16384 B   7/30 fail        pipe 4096 B   30/30 fail
+#
+# The 16 KiB row is the shape this reaches a reviewer in: intermittent, on an assertion that matched,
+# with the same bytes passing on a re-run. That is exactly what it did -- a suite reporting
+# `130 passed, 1 failed` on one GitHub-hosted runner and all-green on a re-run of the identical head
+# commit on another, where the two were taken for an unexplained flake until the pipe was measured
+# rather than assumed. The producer's size is therefore evidence about nothing on its own: the
+# question is its size against the pipe it actually got, and a suite cannot know that.
 #
 # WHY HERE AND NOT AT THE CALL SITES. `grep -q X <(producer)` and `[ "$(producer | grep -c X)" -gt 0 ]`
 # both work (0/60 each). So does `producer | grep -c X >/dev/null` under GNU grep 3.12 (0/60), which
