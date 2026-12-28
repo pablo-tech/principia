@@ -21,6 +21,45 @@ wrong commit.
 
 ### Added
 
+- **`doctrine/warp.md` § *A deferred item has a destination something reads*.** A warp produces three
+  things it is not going to finish — a finding outside the scope, an approved plan whose later phases
+  were never reached, a lesson meant to outlive the work — and all three are lost by default, because
+  the closing report is written at completion and these are the parts that did not complete. The rule
+  is that the act of deferring names where the item goes, and that the destination is one something
+  goes to unbidden: a code comment, an uncommitted note, a section headed with what was measured and
+  not acted on, and a scratch plan in an ignored directory are each a place an item can be *written*
+  and none is a place one is *read from*. A horizon is part of the deferral — no date is a decision
+  to carry it and is recorded as one, a date is something a check can report as overdue, and neither
+  is the item being dropped while the record says it was kept.
+
+  **It is a section rather than a ninth document**, by condition 5: `warp.md` already owns what a
+  delegated run stops for, what a stop says, the handover and the report, and it already carries the
+  nearest neighbour — *a lesson meant to outlive the warp belongs in the planning document it
+  concerns* — which names a destination and not a reader. This is the sentence that completes it. It
+  clears [§ *Where a mistake stops being recoverable*](INDUCTION.md#where-a-mistake-stops-being-recoverable)
+  on the second limb rather than the first: not an irreversible act, but the signal that would have
+  let somebody notice while the cost was still recoverable.
+
+  Named on systemic corrective action — ISO 9001:2015 §10.2, whose §10.2.1(d) obliges determining
+  whether similar nonconformities exist or could occur elsewhere — on horizontal deployment, which
+  Toyota calls *yokoten* (Liker, 2004), and on latent conditions (Reason, 1997), for why an item in
+  such a place is invisible rather than merely unattended: it is harmless until something depends on
+  it, so present behaviour is no evidence about it. Three departures are in
+  [the register](INDUCTION.md#the-register). The first is that both the standard and *yokoten*
+  suppose an organization that can assign the sweep to somebody who was not involved in the fix,
+  while a warp has one party and no auditor — so what is required is narrower than either, not that
+  the sweep be performed but only that the item land where something will raise it. The second is
+  that Seddon's objection to the standard, that a documented procedure satisfies an audit while the
+  work does not improve, is the reason the destination is specified as a thing with a *reader*
+  rather than a thing with an entry. The third is that Reason's standing objection — any outcome can
+  be narrated as a latent condition afterwards — is accepted rather than answered, and the rule is
+  bounded to an item the session actually deferred so as not to need it.
+
+  **Nothing mechanical holds it.** Whether a destination has a reader is a fact about the tenant's
+  own machine, not about this repository, and no check here can see one; what the rule buys is that
+  the question is asked at the moment of deferral rather than at the next audit.
+
+
 - **`doctrine/retrieval.md`.** A corpus with no declared way in is read by guessing, and a search
   that found nothing is reported in the same voice as a fact — which is the failure the eighth
   document is about, and the one no other document here covered: `clean-code.md` governs what a file

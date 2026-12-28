@@ -599,6 +599,34 @@ the ritual of verification displaces the thing being verified.
 with a sweep that finds what the guard did not reach. Departures stay in
 [the register](INDUCTION.md#the-register).
 
+### Systemic corrective action — ISO 9001, 2015
+
+**The work** — ISO 9001:2015, *Quality management systems — Requirements*, §10.2 (the
+nonconformity and corrective action clause; the obligation appeared in substantially this form in
+ISO 9001:2008 §8.5.2).
+
+**What it claims** — that a corrective action is not complete when the nonconformity in front of
+you is repaired. The clause requires the organization to evaluate the need to eliminate the
+*cause* so the nonconformity does not recur, and at §10.2.1(d) to determine "if similar
+nonconformities exist, or could potentially occur" — an obliged sweep over the other places the
+same cause could be sitting. §10.2.2 then requires that the nonconformity, the action taken and
+its results be retained as documented information, which is the half that makes the sweep
+auditable rather than merely intended. Its unit of analysis is an organization with an audited
+management system, and the obligation is contractual before it is editorial.
+
+**What the field says against it** — the certification apparatus around the standard is
+contested, and the objection goes to exactly the mechanism borrowed here. John Seddon, *The Case
+Against ISO 9000*, 1997, argues that certification drives organizations to document procedures
+rather than to improve systems, and that the audit measures conformity with what was written
+rather than whether the work got better — so a required record is satisfied by a record. The
+empirical literature on whether certification improves performance is mixed: Milé Terziovski,
+Danny Samson and Douglas Dow, "The business value of quality management systems certification:
+Evidence from Australia and New Zealand", *Journal of Operations Management* 15(1), 1997, found no
+significant positive relationship between certification and organizational performance.
+
+**Taken here** — [`doctrine/warp.md`](doctrine/warp.md), for a deferred item having a destination
+something reads. Departures stay in [the register](INDUCTION.md#the-register).
+
 ## Computability and its limits
 
 ### Rice's theorem — Rice, 1953
@@ -818,6 +846,33 @@ insensitive, deferring buys nothing, and the prescription is not general.
 **Taken here** — [`doctrine/as-built.md`](doctrine/as-built.md), for a value derived from an input
 that is not settled. Departures stay in [the register](INDUCTION.md#the-register).
 
+### Horizontal deployment, or yokoten — Liker, 2004
+
+**The work** — Jeffrey Liker, *The Toyota Way: 14 Management Principles from the World's Greatest
+Manufacturer*, McGraw-Hill, 2004, for the practice Toyota calls *yokoten* (横展, "sideways
+development"): a countermeasure found at one place is carried deliberately to every other place
+the same condition could exist, as an owned step with a name rather than as a hope that word
+spreads.
+
+**What it claims** — that learning does not propagate by itself. The organization treats
+propagation as a distinct activity from the fix, assigned and tracked, because the people who
+would benefit from a countermeasure are by definition not the ones who found it and have no
+reason to be looking.
+
+**What the field says against it** — the name comes from practitioner literature rather than from
+a controlled finding, which is its first weakness and is declared here as one. Beyond that, the
+lean-production account the book belongs to is contested as a transferable prescription: Christian
+Berggren, *Alternatives to Lean Production: Work Organization in the Swedish Auto Industry*, ILR
+Press, 1992, argues that the model's results depend on an institutional and labour context that does
+not travel, and that the accounts understate the intensification of work they rest on. Steven Spear and H. Kent Bowen,
+"Decoding the DNA of the Toyota Production System", *Harvard Business Review*, 1999, make a
+narrower objection that cuts the same way — the visible practices are not the system, so a
+practice copied without the discipline underneath it copies the wrong thing.
+
+**Taken here** — [`doctrine/warp.md`](doctrine/warp.md), for the sweep being an act with a
+destination rather than a sentence of advice. Departures stay in
+[the register](INDUCTION.md#the-register).
+
 ## Human factors and automation
 
 ### Automation surprise, and its usual cause mode confusion — Sarter and Woods, 1995
@@ -863,6 +918,34 @@ that nothing reconciles with it.
 **Taken here** — [`doctrine/retrieval.md`](doctrine/retrieval.md), for the one surface of a route
 that is authored rather than generated, and for a table kept thin on purpose. Departures stay in
 [the register](INDUCTION.md#the-register).
+
+### Latent conditions — Reason, 1997
+
+**The work** — James Reason, *Managing the Risks of Organizational Accidents*, Ashgate, 1997,
+developing the account first set out in *Human Error*, Cambridge University Press, 1990.
+
+**What it claims** — that an organizational accident is not produced by the final error but by
+*latent conditions*: decisions taken earlier, often correctly and for good reasons, which lie
+dormant in the system until a local trigger makes them consequential. The distinction from active
+failures is the load-bearing part — an active failure has an immediate effect and a visible
+author, while a latent condition is present and harmless for an indefinite period, so nothing in
+the system's current behaviour reports it. Reason's remedy is to look for the conditions rather
+than for the person at the sharp end, and to treat an unremoved one as the accident's real
+location.
+
+**What the field says against it** — the usual objection is that the model is descriptive rather
+than predictive and unfalsifiable as stated: every accident can be narrated as a latent condition
+after the fact, so the account licenses unbounded retrospective attribution and offers no rule for
+when the search stops. Sidney Dekker, *The Field Guide to Understanding Human Error*, 2006, and
+*Drift into Failure*, 2011, argue that the layered-defences picture presumes components that fail
+independently and so cannot describe a system that degrades as a whole. Reason himself has
+conceded much of this: James Reason, Erik Hollnagel and Jean Paries, "Revisiting the Swiss Cheese
+Model of Accidents", Eurocontrol Experimental Centre, EEC Note No. 13/06, 2006, restates the
+model's limits and declines to defend it as a causal theory.
+
+**Taken here** — [`doctrine/warp.md`](doctrine/warp.md), for why an item deferred into a place
+nothing reads is a condition rather than an event: it has no behaviour to notice until something
+depends on it. Departures stay in [the register](INDUCTION.md#the-register).
 
 ## Records and archives
 

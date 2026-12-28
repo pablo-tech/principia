@@ -1,6 +1,6 @@
 ---
 name: warp
-description: The delegation mode. Say "warp" to take an approved plan from approval to deployed product with no further check-ins — what that authorizes, the four things it still stops for, what a stop says and the form a decision crosses back in, why blast radius is read off the declared trigger rather than off your diff, why a procedure handed to a person is reduced to one act, the mark it starts with and the report it ends with.
+description: The delegation mode. Say "warp" to take an approved plan from approval to deployed product with no further check-ins — what that authorizes, the four things it still stops for, what a stop says and the form a decision crosses back in, why blast radius is read off the declared trigger rather than off your diff, why a procedure handed to a person is reduced to one act, the mark it starts with, the report it ends with, and where an item it is not going to finish has to land.
 ---
 
 # Warp
@@ -165,6 +165,59 @@ outcome only there files nothing.
 The report is what happened; a planning document is the intent. A lesson meant to outlive the warp
 belongs in the planning document it concerns, not restated in the report.
 
+
+## A deferred item has a destination something reads
+
+A warp produces three kinds of thing it is not going to finish: a finding outside the scope, an
+approved plan whose later phases were never reached, and a lesson meant to outlive the warp. Each is
+intent that has to survive the session that formed it, and each is lost by default, because the
+record above is written at completion and these are the parts that did not complete.
+
+**So the act of deferring something names where it goes, and the destination is one that something
+reads.** A code comment is not one: it is found by whoever opens that file for another reason. An
+uncommitted note is not one: it exists on a single machine. A section headed with what was measured
+and not acted on is not one: it is read by whoever is already reading that document. A scratch plan
+in an ignored directory is not one. Each of those is a place an item can be *written* and none is a
+place one is *read from*, so writing there ends this session's obligation without starting anybody
+else's.
+
+**What makes a destination a destination is that something goes to it unbidden** — a check that runs
+on a schedule, a register a routine opens, a document a question is routed to. The test is whether
+the item would reach somebody who was not looking for it.
+
+That the sweep is a step with an owner rather than a hope that word spreads is **horizontal
+deployment**, which Toyota calls *yokoten* (Jeffrey Liker, *The Toyota Way: 14 Management Principles
+from the World's Greatest Manufacturer*, 2004), and the obligation to look for the same cause
+elsewhere is **systemic corrective action** (ISO 9001:2015, *Quality management systems —
+Requirements*, §10.2.1(d): determine "if similar nonconformities exist, or could potentially occur").
+**The departure is that neither is asked for here.** Both suppose an organization that can assign
+the sweep to somebody who was not involved in the fix; a warp has one party, so what is required is
+narrower — not that the sweep be performed, only that the item reach a place where something will
+raise it.
+
+**Why the loss is silent rather than noisy** is that an item deferred into such a place is a **latent
+condition**: a decision taken earlier, often correctly, which stays harmless and invisible until
+something depends on it, so nothing in the system's present behaviour reports it (James Reason,
+*Managing the Risks of Organizational Accidents*, 1997). The standing objection to that literature is
+that any accident can be narrated as a latent condition afterwards, which licenses unbounded
+retrospective attribution — so this rule is written about a finding the session *actually made* and
+recorded, never about one it could in principle have made.
+
+**The finding is not the fix.** Scope discipline refuses the unrequested repair and says nothing
+about discarding the observation; [`clean-code.md`](clean-code.md)'s *introduce the one thing that
+was asked for* governs the change, not the record of what the change revealed. A rule reading *a
+finding outside the scope goes in the turn that finds it, or nowhere* is right in its first clause,
+and the second clause is the cost: **nowhere** is a destination with no reader, phrased as
+discipline.
+
+**A horizon is part of the deferral.** An item carried with no date is a decision to carry it, which
+is a real state and is recorded as one; an item carried with a date is one something can report as
+overdue. What is not available is a deferral with neither — that is the item being dropped while the
+record says it was kept.
+
+Which destination, and what reads it, is the tenant's to name and not this document's. What is
+required is that one exist, that something reach it without being asked, and that the act of
+deferring land there rather than end at the sentence describing it.
 ## Cleanup
 
 Once the goal is deployed and verified, remove the warp's worktrees and delete its local and remote
