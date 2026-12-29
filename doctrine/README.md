@@ -88,6 +88,12 @@ irreversibly. The fourth cuts the opposite way from the others — a warp is exp
 to *read* credentials, and stops only where a later step could not recover the value. The document
 states what counts as a publish, and this index does not restate it.
 
+The last section is about what a warp *leaves*: a finding outside the scope, an approved plan
+whose later phases were never reached, a lesson meant to outlive the work. Each has to land
+somewhere something reads without being asked, because the record is written at completion and
+these are the parts that did not complete — so "or nowhere" is a destination with no reader,
+phrased as discipline.
+
 ### [The four controls are ordered, and the ordering is the finding](tenancy.md)
 
 > The ordering matters more than the list. A great deal of effort is commonly spent on 3 while 1
